@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My AI Chat App</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🤖 AI Chat Assistant</h1>
+            <div class="user-info">
+                <span id="user-email">Not logged in</span>
+                <button id="auth-btn">Login</button>
+            </div>
+        </header>
+
+        <!-- Chat Container -->
+        <div class="chat-container">
+            <div class="messages" id="messages">
+                <!-- Messages will appear here -->
+                <div class="message welcome">
+                    <p>👋 Welcome! I'm your AI assistant. How can I help you today?</p>
+                </div>
+            </div>
+
+            <!-- Typing indicator -->
+            <div class="typing" id="typing" style="display: none;">
+                <div class="typing-dots">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <textarea 
+                    id="message-input" 
+                    placeholder="Type your message here..." 
+                    rows="1"
+                ></textarea>
+                <button id="send-btn" onclick="sendMessage()">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Features -->
+            <div class="features">
+                <button class="feature-btn" onclick="suggestQuestion('What is AI?')">
+                    🤔 What is AI?
+                </button>
+                <button class="feature-btn" onclick="suggestQuestion('Tell me a joke')">
+                    😄 Tell me a joke
+                </button>
+                <button class="feature-btn" onclick="suggestQuestion('Help me with coding')">
+                    💻 Code help
+                </button>
+                <button class="feature-btn" onclick="clearChat()">
+                    🗑️ Clear chat
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Powered by OpenAI & Firebase | Messages are saved to your account</p>
+        </footer>
+    </div>
+
+    <!-- Firebase and App Scripts -->
+    <script>
+        // Your Firebase config from Step 1.2
+        const firebaseConfig = {
+            apiKey: "AIzaSyB-2B87cK9ukzv9HUbWX7yYZFpSpolw1e4",
+            authDomain:  "my-chat-app-e1a85.firebaseapp.com",
+            projectId: "my-chat-app-e1a85",
+            storageBucket: "my-chat-app-e1a85.firebasestorage.app",
+            messagingSenderId: "1018726193704",
+            appId: "1:1018726193704:web:58ff7905d107248e86331d"
+        };
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
